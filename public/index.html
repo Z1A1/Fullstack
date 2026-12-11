@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skim: summarize a web page</title>
+  <meta name="description" content="Paste the address of a public web page and get a short summary of its text.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1.5' width='12' height='13' rx='2' fill='%232D5B4E'/%3E%3Cpath d='M5 6h6M5 9h6M5 12h3' stroke='%23FFFEFB' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <span class="brand">Skim</span>
+    </header>
+
+    <section class="intro">
+      <h1>Summarize a web page in a few sentences</h1>
+      <p class="lede">Paste the address of an article or page. Skim reads its text and writes a short summary.</p>
+    </section>
+
+    <form id="form" class="form">
+      <label class="label" for="url">Page address</label>
+      <div class="field">
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/article" aria-describedby="hint">
+        <button id="submit" class="button" type="submit">Summarize</button>
+      </div>
+      <p id="hint" class="hint">Best for articles and plain pages. Pages that need a login or rely mostly on JavaScript may come back empty.</p>
+      <p id="status" class="status" role="status" hidden>Loading…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="result" class="sheet" aria-labelledby="result-title" hidden>
+      <aside class="margin">
+        <p id="host" class="margin-host"></p>
+        <p id="words" class="margin-line"></p>
+        <p id="note" class="margin-line" hidden></p>
+      </aside>
+      <article class="body">
+        <h2 id="result-title" class="sheet-title"></h2>
+        <div id="summary" class="summary"></div>
+        <p class="footnote"><a id="source" target="_blank" rel="noopener noreferrer">Open the original page</a></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
